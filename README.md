@@ -7,14 +7,14 @@ no DOSBox to configure, no drive to mount by hand, no `C:\TURBOC3` folder to cop
 around, and nothing else to download — the emulator, the compiler and the Visual
 C++ runtime are all inside the installer.
 
-Your source files are kept in **Documents\TurboC_Projects**, not in the install
-folder, so nothing is lost when the app is updated or removed.
+Everything works the way it is taught: the compiler is at **`C:\TC`** and your
+own programs live in **`C:\PROJECTS`**.
 
 ---
 
 ## Download
 
-**[⬇ Download TurboCpp-Setup-1.0.0.exe](../../releases/latest)** — 94 MB, from the
+**[⬇ Download the latest installer](../../releases/latest)** — 94 MB, from the
 [Releases page](../../releases/latest).
 
 | | |
@@ -22,16 +22,17 @@ folder, so nothing is lost when the app is updated or removed.
 | Requires | Windows 11 or Windows 10, 64-bit |
 | Prerequisites | None |
 | Install scope | Per-user — **no administrator rights needed** |
+| Updates | Automatic — see [Updates](#updates) |
 | Uninstall | Settings → Apps → *Turbo C++ IDE* |
 
 Verify the download if you like (PowerShell):
 
 ```powershell
-Get-FileHash .\TurboCpp-Setup-1.0.0.exe -Algorithm SHA256
+Get-FileHash .\TurboCpp-Setup-1.0.1.exe -Algorithm SHA256
 ```
 
 ```text
-2d0bedcab19728c2c95768164ea84a5eaabbb358b83dbc1785ca8bbd8581c9df
+6d672d6824b1a5922377fce02382e4653fe4ac12b481a1acdcc3bc7722c89e32
 ```
 
 ### "Windows protected your PC"
@@ -46,18 +47,23 @@ downloaded file → **Properties** → tick **Unblock** → **OK**, then run it 
 
 ## Install
 
-1. Download `TurboCpp-Setup-1.0.0.exe` from the [Releases page](../../releases/latest).
+1. Download the installer from the [Releases page](../../releases/latest).
 2. Run it and follow the installer.
 3. Launch **Turbo C++** from the desktop or the Start menu.
 
-Windows never prompts for elevation — it installs to your own user folder
-(`%LOCALAPPDATA%\Programs\Turbo C++`).
+Windows never prompts for elevation — it installs to your own user folder. You
+can change the install folder during setup if you prefer, for example to
+`C:\TurboC`.
+
+> The folder you choose must be named with ordinary English letters, digits and
+> spaces. The DOS emulator cannot open paths containing other alphabets or
+> accented characters, and the app will tell you so rather than failing silently.
 
 ---
 
 ## Your first program
 
-The IDE opens fullscreen, already pointed at your projects folder. Type this in:
+The IDE opens fullscreen, already sitting in `C:\PROJECTS`. Type this in:
 
 ```c
 #include <stdio.h>
@@ -76,19 +82,21 @@ Press **F2** to save it as `HELLO.C`, then **Ctrl+F9** to compile and run.
 That is the whole loop. `Ctrl+F9` builds and runs; **Alt+F5** brings the output
 screen back if it disappears too fast.
 
-### Where your files go
+### Where your files are
 
-The IDE starts in your projects folder, so **File → Save** and the compiled
-`.EXE` both land there without you doing anything.
+Inside the IDE there is one drive, `C:`, laid out the familiar way:
 
-| Drive inside the IDE | What it is |
+| Path in the IDE | What it is |
 |---|---|
-| `D:` | **Your projects** — this is `Documents\TurboC_Projects` in Windows |
-| `C:` | Turbo C++ itself — `C:\TC\BIN`, `C:\TC\INCLUDE`, `C:\TC\LIB` |
+| `C:\PROJECTS` | **Your programs** — this is where the IDE starts |
+| `C:\TC` | Turbo C++ itself — `C:\TC\BIN`, `C:\TC\INCLUDE`, `C:\TC\LIB` |
 
-Open the folder from Windows any time to back your work up, email it, or print
-it. Save your work on `D:` — files written to `C:` live inside the installed
-program and are removed if you uninstall.
+In Windows, `C:\PROJECTS` is the folder **Documents\TurboC\PROJECTS**. Open it
+any time to back your work up, email it, or print it. Uninstalling the app does
+**not** delete it.
+
+Save your work in `C:\PROJECTS`. Files written into `C:\TC` live inside the
+installed program and are removed if you uninstall.
 
 > **DOS filename limits:** 8 characters plus a 3-character extension.
 > `MYPROG.C` is fine, `my_first_program.c` is not.
@@ -108,6 +116,21 @@ program and are removed if you uninstall.
 
 ---
 
+## Updates
+
+The app updates itself. There is nothing to click and no need to come back to
+this page.
+
+When a new version is released, it downloads quietly in the background while you
+are working, and is applied when you close the IDE. The next time you start
+Turbo C++ you are already on the new version. Only the changed parts of the
+installer are downloaded, so it is normally far smaller than the full 94 MB.
+
+If the machine is offline, nothing happens and the IDE is unaffected — it simply
+tries again next time.
+
+---
+
 ## Troubleshooting
 
 **The app does nothing when I launch it**
@@ -116,8 +139,7 @@ reinstall. If nothing at all appears, make sure an earlier copy is not still
 running in the background (Task Manager → end `dosbox.exe`), then try again.
 
 **"Unable to create output file" when saving or compiling**
-You are writing to `C:`, which is the program folder. Save to `D:` instead —
-type the full path when saving, for example `D:\HELLO.C`.
+You are writing somewhere read-only. Save into `C:\PROJECTS`.
 
 **A second window titled "DOSBox Status Window" appears**
 That is normal and expected. DOSBox always opens a status/log console alongside
@@ -128,15 +150,19 @@ the emulator; the IDE runs fullscreen in front of it. Closing the IDE with
 Press `Alt`+`F5` to bring it back, or end your program with `getch();` so it
 waits for a keypress.
 
+**I upgraded and my old files are missing**
+Versions before 1.0.1 saved to `Documents\TurboC_Projects` and showed it as
+drive `D:`. Your files are still there — move them into
+`Documents\TurboC\PROJECTS` to see them at `C:\PROJECTS`.
+
 **Silent install (for labs and deployments)**
 
 ```text
-TurboCpp-Setup-1.0.0.exe /S /D=C:\path\to\install
+TurboCpp-Setup-1.0.1.exe /S
 ```
 
-The `/D=` part is **required**. `/S` on its own crashes the NSIS installer on
-Windows 11 25H2 and installs nothing. Normal double-click installation is
-unaffected.
+Installs per-user with no prompts. Add `/D=C:\path\to\install` to choose the
+folder.
 
 ---
 
@@ -149,8 +175,9 @@ unaffected.
 | Electron | 28.3.3 | Packaging host for the launcher (no browser window) |
 
 Windows 11 cannot run 16-bit DOS programs at all, so Turbo C++ cannot execute
-natively — DOSBox is what makes it work. The launcher's only job is to create
-your projects folder, mount it, and start the IDE inside the emulator.
+natively — DOSBox is what makes it work. The launcher's only job is to set up
+your projects folder, present it as `C:` alongside the compiler, and start the
+IDE inside the emulator.
 
 ---
 
