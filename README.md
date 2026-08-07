@@ -14,7 +14,7 @@ own programs live in **`C:\PROJECTS`**.
 
 ## Download
 
-**[⬇ Download the latest installer](../../releases/latest)** — 94 MB, from the
+**[⬇ Download the latest installer](../../releases/latest)** — 81 MB, from the
 [Releases page](../../releases/latest).
 
 | | |
@@ -28,11 +28,11 @@ own programs live in **`C:\PROJECTS`**.
 Verify the download if you like (PowerShell):
 
 ```powershell
-Get-FileHash .\TurboCpp-Setup-1.0.1.exe -Algorithm SHA256
+Get-FileHash .\TurboCpp-Setup-1.0.2.exe -Algorithm SHA256
 ```
 
 ```text
-6d672d6824b1a5922377fce02382e4653fe4ac12b481a1acdcc3bc7722c89e32
+62a2b7ecdf263c760cc1eed75eb1caad0d08f1947318cdf2f5d1edae3578af1a
 ```
 
 ### "Windows protected your PC"
@@ -113,6 +113,7 @@ installed program and are removed if you uninstall.
 | `Alt`+`F5` | Show the program's output screen |
 | `Alt`+`Enter` | Toggle fullscreen / windowed |
 | `Alt`+`X` | Exit — this closes the whole application |
+| `Ctrl`+`Alt`+`F9` | Force-quit the emulator, if a program hangs |
 
 ---
 
@@ -124,7 +125,7 @@ this page.
 When a new version is released, it downloads quietly in the background while you
 are working, and is applied when you close the IDE. The next time you start
 Turbo C++ you are already on the new version. Only the changed parts of the
-installer are downloaded, so it is normally far smaller than the full 94 MB.
+installer are downloaded, so it is normally far smaller than the full 81 MB.
 
 If the machine is offline, nothing happens and the IDE is unaffected — it simply
 tries again next time.
@@ -150,6 +151,12 @@ the emulator; the IDE runs fullscreen in front of it. Closing the IDE with
 Press `Alt`+`F5` to bring it back, or end your program with `getch();` so it
 waits for a keypress.
 
+**The whole app closes when I press `Ctrl`+`F9`**
+Fixed in 1.0.2 — update, or download the latest installer. `Ctrl`+`F9` is "Run"
+in Turbo C++, but it was also the DOS emulator's "shut down" shortcut, so
+running a program quit everything. `Alt`+`F5` had the same clash and saved a
+screenshot instead of showing your output. Both work properly now.
+
 **I upgraded and my old files are missing**
 Versions before 1.0.1 saved to `Documents\TurboC_Projects` and showed it as
 drive `D:`. Your files are still there — move them into
@@ -158,7 +165,7 @@ drive `D:`. Your files are still there — move them into
 **Silent install (for labs and deployments)**
 
 ```text
-TurboCpp-Setup-1.0.1.exe /S
+TurboCpp-Setup-1.0.2.exe /S
 ```
 
 Installs per-user with no prompts. Add `/D=C:\path\to\install` to choose the
