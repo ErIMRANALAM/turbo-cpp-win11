@@ -124,8 +124,12 @@ this page.
 
 When a new version is released, it downloads quietly in the background while you
 are working, and is applied when you close the IDE. The next time you start
-Turbo C++ you are already on the new version. Only the changed parts of the
-installer are downloaded, so it is normally far smaller than the full 81 MB.
+Turbo C++ you are already on the new version.
+
+The **first** automatic update downloads the whole installer, about 81 MB —
+worth knowing if you are on a metered or mobile connection. After that the app
+keeps a copy to compare against, so later updates fetch only the parts that
+actually changed and are much smaller.
 
 If the machine is offline, nothing happens and the IDE is unaffected — it simply
 tries again next time.
