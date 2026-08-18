@@ -161,6 +161,25 @@ in Turbo C++, but it was also the DOS emulator's "shut down" shortcut, so
 running a program quit everything. `Alt`+`F5` had the same clash and saved a
 screenshot instead of showing your output. Both work properly now.
 
+**My calculation comes out wrong (a big number turns negative)**
+Not a fault in the app — `int` in Turbo C++ is **16-bit**, so it only holds
+**−32,768 to 32,767**. Go past that and it silently wraps round to a negative
+number, with no error. `10!` comes out as `24320` instead of `3628800`.
+
+Use `long` instead of `int`, and print it with `%ld` instead of `%d` — you need
+both, because `%d` on a `long` prints garbage:
+
+```c
+long fact = 1;                 /* not: int fact = 1;        */
+for (i = 1; i <= 10; i++)
+    fact = fact * i;
+printf("%ld", fact);           /* not: printf("%d", fact);  */
+```
+
+Two related traps: `5 / 2` is `2`, not `2.5` (integer ÷ integer stays an
+integer — write `(float)5 / 2`, casting *before* dividing), and `float` keeps
+only about 6 digits, so use `double` when precision matters.
+
 **I upgraded and my old files are missing**
 Versions before 1.0.1 saved to `Documents\TurboC_Projects` and showed it as
 drive `D:`. Your files are still there — move them into
