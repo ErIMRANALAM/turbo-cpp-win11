@@ -28,11 +28,11 @@ own programs live in **`C:\PROJECTS`**.
 Verify the download if you like (PowerShell):
 
 ```powershell
-Get-FileHash .\TurboCpp-Setup-1.0.2.exe -Algorithm SHA256
+Get-FileHash .\TurboCpp-Setup-1.0.3.exe -Algorithm SHA256
 ```
 
 ```text
-62a2b7ecdf263c760cc1eed75eb1caad0d08f1947318cdf2f5d1edae3578af1a
+c1fc14a150eb30310c50b7073f2ef664b806d7ad96e1e639a58e2e80986aa8c6
 ```
 
 ### "Windows protected your PC"
@@ -182,13 +182,15 @@ only about 6 digits, so use `double` when precision matters.
 
 **I upgraded and my old files are missing**
 Versions before 1.0.1 saved to `Documents\TurboC_Projects` and showed it as
-drive `D:`. Your files are still there — move them into
-`Documents\TurboC\PROJECTS` to see them at `C:\PROJECTS`.
+drive `D:`. Since 1.0.3 those files are copied across for you automatically —
+update and relaunch, and they will be at `C:\PROJECTS`. The originals are left
+where they were, so nothing is at risk. On an older version, move them into
+`Documents\TurboC\PROJECTS` yourself.
 
 **Silent install (for labs and deployments)**
 
 ```text
-TurboCpp-Setup-1.0.2.exe /S
+TurboCpp-Setup-1.0.3.exe /S
 ```
 
 Installs per-user with no prompts. Add `/D=C:\path\to\install` to choose the
