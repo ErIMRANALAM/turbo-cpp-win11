@@ -134,6 +134,12 @@ actually changed and are much smaller.
 If the machine is offline, nothing happens and the IDE is unaffected — it simply
 tries again next time.
 
+> **Note:** While GitHub releases remain unsigned, the updater rejects them
+> because Authenticode signature verification is enabled
+> (ERR_UPDATER_INVALID_SIGNATURE). Download and run newer installers
+> manually from the [Releases page](../../releases/latest) until signed builds
+> are published.
+
 ---
 
 ## Troubleshooting
