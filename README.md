@@ -8,7 +8,8 @@ around, and nothing else to download — the emulator, the compiler and the Visu
 C++ runtime are all inside the installer.
 
 Everything works the way it is taught: the compiler is at **`C:\TC`** and your
-own programs live in **`C:\PROJECTS`**.
+own programs live in **`C:\PROJECTS`** (or `D:\PROJECTS` when the compiler link
+is unavailable).
 
 ---
 
@@ -22,17 +23,17 @@ own programs live in **`C:\PROJECTS`**.
 | Requires | Windows 11 or Windows 10, 64-bit |
 | Prerequisites | None |
 | Install scope | Per-user — **no administrator rights needed** |
-| Updates | Automatic — see [Updates](#updates) |
+| Updates | Tray updater (signed builds) / manual while unsigned — see [Updates](#updates) |
 | Uninstall | Settings → Apps → *Turbo C++ IDE* |
 
 Verify the download if you like (PowerShell):
 
 ```powershell
-Get-FileHash .\TurboCpp-Setup-1.0.3.exe -Algorithm SHA256
+Get-FileHash .\TurboCpp-Setup-1.0.4.exe -Algorithm SHA256
 ```
 
 ```text
-c1fc14a150eb30310c50b7073f2ef664b806d7ad96e1e639a58e2e80986aa8c6
+3578a068351b70265468c69442031d8443f7afd9a15b3266fd3f2d5aebd2e561
 ```
 
 ### "Windows protected your PC"
@@ -63,7 +64,8 @@ can change the install folder during setup if you prefer, for example to
 
 ## Your first program
 
-The IDE opens fullscreen, already sitting in `C:\PROJECTS`. Type this in:
+The IDE opens fullscreen, already sitting in `C:\PROJECTS` (or `D:\PROJECTS`
+when the compiler link is unavailable). Type this in:
 
 ```c
 #include <stdio.h>
@@ -88,15 +90,16 @@ Inside the IDE there is one drive, `C:`, laid out the familiar way:
 
 | Path in the IDE | What it is |
 |---|---|
-| `C:\PROJECTS` | **Your programs** — this is where the IDE starts |
+| `C:\PROJECTS` (or `D:\PROJECTS` when the compiler link is unavailable) | **Your programs** — this is where the IDE starts |
 | `C:\TC` | Turbo C++ itself — `C:\TC\BIN`, `C:\TC\INCLUDE`, `C:\TC\LIB` |
 
-In Windows, `C:\PROJECTS` is the folder **Documents\TurboC\PROJECTS**. Open it
-any time to back your work up, email it, or print it. Uninstalling the app does
-**not** delete it.
+In Windows, `PROJECTS` is the folder **Documents\TurboC\PROJECTS** (or
+`%PUBLIC%\TurboC\PROJECTS` if Documents is unavailable, unwritable, or contains
+non-ASCII characters). Open it any time to back your work up, email it, or print
+it. Uninstalling the app does **not** delete it.
 
-Save your work in `C:\PROJECTS`. Files written into `C:\TC` live inside the
-installed program and are removed if you uninstall.
+Save your work in `C:\PROJECTS` (or `D:\PROJECTS`). Files written into `C:\TC`
+live inside the installed program and are removed if you uninstall.
 
 > **DOS filename limits:** 8 characters plus a 3-character extension.
 > `MYPROG.C` is fine, `my_first_program.c` is not.
@@ -119,24 +122,19 @@ installed program and are removed if you uninstall.
 
 ## Updates
 
-The app updates itself. There is nothing to click and no need to come back to
-this page.
+While the IDE is open, a **Turbo C++** icon appears in the Windows notification
+area (or under the hidden-icons arrow). Right-click it to see the installed
+version, update status and download progress, or choose **Check for updates**.
 
-When a new version is released, it downloads quietly in the background while you
-are working, and is applied when you close the IDE. The next time you start
-Turbo C++ you are already on the new version.
-
-The **first** automatic update downloads the whole installer, about 81 MB —
-worth knowing if you are on a metered or mobile connection. After that the app
-keeps a copy to compare against, so later updates fetch only the parts that
-actually changed and are much smaller.
-
-If the machine is offline, nothing happens and the IDE is unaffected — it simply
-tries again next time.
+For signed releases, updates download in the background while you are working
+and are applied automatically when you close the IDE cleanly. The first
+automatic update downloads the full installer (~81 MB); later updates fetch
+only changed blocks. If the machine is offline, the IDE is unaffected and tries
+again next time.
 
 > **Note:** While GitHub releases remain unsigned, the updater rejects them
 > because Authenticode signature verification is enabled
-> (ERR_UPDATER_INVALID_SIGNATURE). Download and run newer installers
+> (`ERR_UPDATER_INVALID_SIGNATURE`). Download and run newer installers
 > manually from the [Releases page](../../releases/latest) until signed builds
 > are published.
 
@@ -150,7 +148,7 @@ reinstall. If nothing at all appears, make sure an earlier copy is not still
 running in the background (Task Manager → end `dosbox.exe`), then try again.
 
 **"Unable to create output file" when saving or compiling**
-You are writing somewhere read-only. Save into `C:\PROJECTS`.
+You are writing somewhere read-only. Save into `C:\PROJECTS` (or `D:\PROJECTS`).
 
 **A second window titled "DOSBox Status Window" appears**
 That is normal and expected. DOSBox always opens a status/log console alongside
@@ -188,19 +186,19 @@ only about 6 digits, so use `double` when precision matters.
 
 **I upgraded and my old files are missing**
 Versions before 1.0.1 saved to `Documents\TurboC_Projects` and showed it as
-drive `D:`. Since 1.0.3 those files are copied across for you automatically —
-update and relaunch, and they will be at `C:\PROJECTS`. The originals are left
-where they were, so nothing is at risk. On an older version, move them into
-`Documents\TurboC\PROJECTS` yourself.
+drive `D:`. Since 1.0.3 those files are copied across into
+`Documents\TurboC\PROJECTS` automatically when the folder is empty. Files saved
+in the parent `Documents\TurboC` folder from older two-drive launches are also
+copied when `PROJECTS` is first created. The originals are always left in place.
 
 **Silent install (for labs and deployments)**
 
 ```text
-TurboCpp-Setup-1.0.3.exe /S
+TurboCpp-Setup-1.0.4.exe /S
 ```
 
-Installs per-user with no prompts. Add `/D=C:\path\to\install` to choose the
-folder.
+Installs per-user with no prompts. Add `/D=C:\path\to\install` as the last
+argument to choose the folder (use plain ASCII characters only).
 
 ---
 
