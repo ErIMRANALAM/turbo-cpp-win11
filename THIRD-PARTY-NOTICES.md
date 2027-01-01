@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-The `TurboCpp-Setup-<version>.exe` installer (currently `1.0.3` in
+The `TurboCpp-Setup-<version>.exe` installer (currently `1.0.4` in
 `turboc-win11/package.json`) published in
 <https://github.com/ErIMRANALAM/turbo-cpp-win11/releases> bundles the
 third-party software listed below. Source commits for the launcher and
@@ -26,7 +26,7 @@ publicly available from the upstream project at the tag `v0.82.2`:
 <https://github.com/dosbox-staging/dosbox-staging/tree/v0.82.2>
 
 In addition, and for at least three years from the publication date of each
-`TurboCpp-Setup-<version>.exe` release (current version: `1.0.3`), the
+`TurboCpp-Setup-<version>.exe` release (current version: `1.0.4`), the
 publisher of <https://github.com/ErIMRANALAM/turbo-cpp-win11> will provide, on
 request via a GitHub issue in `ErIMRANALAM/turbo-cpp-win11`, a complete
 machine-readable copy of that source code — the same source from which the
